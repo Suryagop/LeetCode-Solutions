@@ -2,18 +2,22 @@
  * @param {number[]} nums
  * @return {number}
  */
-var longestConsecutive = function (nums) {
-    let longest = 1, count = 1;
-    nums.sort((a, b) => a - b);
-    // console.log(nums);
-    if (nums.length == 0) return 0;
-    for (let i = 1; i < nums.length; i++) {
-        if (nums[i] == nums[i - 1] + 1) {
-            count++;
-            longest = Math.max(longest, count);
+var longestConsecutive = function(nums) {
+    let count=0;
+    let longest=0
+    let set=new Set(nums);
+    for(let num of set){
+        if(!set.has(num-1)){
+            count=1;
+            current=num;
         }
-        else if (nums[i] == nums[i - 1]) continue;
-        else count = 1;
+        while(set.has(current+1)){
+            count++;
+            current++;
+        }
+        longest=Math.max(longest,count);
+
     }
+
     return longest;
 };
